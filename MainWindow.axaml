@@ -1,0 +1,64 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="GE_WikiCreator.Views.MainWindow"
+        Title="GE_WikiCreator - Neue Wiki-Seite"
+        Width="560" Height="700"
+        WindowStartupLocation="CenterScreen">
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="8">
+
+            <TextBlock Text="Neue Wiki-Seite anlegen" FontSize="20" FontWeight="Bold" />
+
+            <TextBlock Text="Thema (Titel)" />
+            <TextBox Name="ThemaBox" Watermark="z. B. Bedienung Wickelmaschine WM02" />
+
+            <TextBlock Text="Dokumentart" />
+            <ComboBox Name="DokumentartBox">
+                <ComboBoxItem Content="Arbeitsanweisung" />
+                <ComboBoxItem Content="Verfahrensanweisung" />
+                <ComboBoxItem Content="Formular" />
+                <ComboBoxItem Content="Checkliste" />
+                <ComboBoxItem Content="Sonstiges" />
+            </ComboBox>
+
+            <TextBlock Text="Geltungsbereich" />
+            <TextBox Name="GeltungsbereichBox" Watermark="z. B. Produktion Ludwigsburg" />
+
+            <TextBlock Text="Status" />
+            <ComboBox Name="StatusBox" SelectedIndex="0">
+                <ComboBoxItem Content="Entwurf" />
+                <ComboBoxItem Content="In Prüfung" />
+                <ComboBoxItem Content="Freigegeben" />
+            </ComboBox>
+
+            <TextBlock Text="Erstellt von" />
+            <TextBox Name="ErstelltVonBox" />
+
+            <TextBlock Text="Freigeben von" />
+            <TextBox Name="FreigebenVonBox" Watermark="optional, kann später nachgetragen werden" />
+
+            <TextBlock Text="Version" />
+            <TextBox Name="VersionBox" Text="0.1" />
+
+            <TextBlock Text="Tags (Mehrfachauswahl aus bestehenden Tags)" />
+            <ListBox Name="TagsListBox" SelectionMode="Multiple" Height="120" />
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBox Name="NewTagBox" Watermark="neuer Tag..." Width="300" />
+                <Button Name="AddTagButton" Content="Tag hinzufügen" Click="OnAddTag" />
+            </StackPanel>
+
+            <Button Name="CreateButton" Content="Seite anlegen" Click="OnCreatePage"
+                    HorizontalAlignment="Stretch" Margin="0,12,0,0" />
+
+            <TextBlock Name="StatusText" TextWrapping="Wrap" Margin="0,8,0,0" />
+
+            <StackPanel Name="ResultPanel" IsVisible="False" Spacing="6" Margin="0,8,0,0">
+                <TextBlock Text="Seite wurde angelegt:" FontWeight="Bold" />
+                <TextBlock Name="DocIdText" />
+                <Button Name="OpenInWikiButton" Content="Im Wiki öffnen" Click="OnOpenInWiki" />
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</Window>

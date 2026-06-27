@@ -1,0 +1,28 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="GE_WikiCreator.Views.SetupWindow"
+        Title="GE_WikiCreator - Einrichtung"
+        Width="480" Height="320"
+        WindowStartupLocation="CenterScreen">
+    <StackPanel Margin="20" Spacing="10">
+        <TextBlock Text="Einmalige Einrichtung" FontSize="18" FontWeight="Bold" />
+        <TextBlock TextWrapping="Wrap"
+                   Text="Diese Daten werden lokal auf diesem PC gespeichert. Das Token wird verschlüsselt abgelegt (nicht im Klartext)." />
+
+        <TextBlock Text="Wiki.js Basis-URL (z. B. https://wiki.guenther-electronic.de)" />
+        <TextBox Name="UrlBox" Watermark="https://..." />
+
+        <TextBlock Text="API-Token (aus Wiki.js Administration -&gt; API Access)" />
+        <TextBox Name="TokenBox" PasswordChar="•" Watermark="API-Token" />
+
+        <TextBlock Text="Dein Name (für 'Erstellt von')" />
+        <TextBox Name="NameBox" />
+
+        <TextBlock Name="StatusText" Foreground="OrangeRed" TextWrapping="Wrap" />
+
+        <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+            <Button Name="TestButton" Content="Verbindung testen" Click="OnTest" />
+            <Button Name="SaveButton" Content="Speichern" Click="OnSave" IsEnabled="False" />
+        </StackPanel>
+    </StackPanel>
+</Window>
